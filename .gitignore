@@ -47,6 +47,7 @@ node_modules/
 # Environments
 .env
 .env.*
+!.env.example
 
 # Coverage
 htmlcov/
