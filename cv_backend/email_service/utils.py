@@ -1,5 +1,8 @@
 from django.core.mail import send_mail
+from django.template.loader import render_to_string
 from email_service.models import EmailConfig
+
+SITE_URL = "https://yampi.eu"
 
 def return_message(user_profile, name, email, message):
     """
@@ -21,6 +24,15 @@ def return_message(user_profile, name, email, message):
         ---------------------
         Mensaje enviado desde la página web.
         """
+        html_message = render_to_string(
+            "email_service/contact_notification.html",
+            {
+                "name": name,
+                "email": email,
+                "message": message,
+                "site_url": SITE_URL,
+            },
+        )
 
         send_mail(
             subject=asunto,
@@ -28,6 +40,7 @@ def return_message(user_profile, name, email, message):
             from_email=remitente,
             recipient_list=[destinatario],
             fail_silently=False,
+            html_message=html_message,
         )
 
         return True
@@ -54,6 +67,15 @@ def send_back_email(user_profile, name, email, message):
         ---------------------
         Mensaje enviado automáticamente. No respondas a este correo.
         """
+        html_message = render_to_string(
+            "email_service/auto_reply.html",
+            {
+                "name": name,
+                "message": message,
+                "default_message": email_config.default_message,
+                "site_url": SITE_URL,
+            },
+        )
 
         send_mail(
             subject=asunto,
@@ -61,6 +83,7 @@ def send_back_email(user_profile, name, email, message):
             from_email=remitente,
             recipient_list=[destinatario],
             fail_silently=False,
+            html_message=html_message,
         )
 
         return True
