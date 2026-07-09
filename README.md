@@ -19,7 +19,7 @@ Este es un proyecto Django que sirve como backend para un sistema de currículum
 
 Antes de comenzar, asegúrate de tener instalado lo siguiente:
 
-- **Python 3.8 o superior**.
+- **Python 3.10 o superior**.
 - **Pipenv** o **pip** para gestionar dependencias.
 - **Git** (opcional, para clonar el repositorio).
 
@@ -31,17 +31,17 @@ Sigue estos pasos para configurar y ejecutar el proyecto en tu entorno local:
 
 1. **Clonar el repositorio**:
    ```bash
-   git clone https://github.com/tu-usuario/cv_backend.git
-   cd cv_backend
+   git clone https://github.com/cdryampi/curriculum-backend.git
+   cd curriculum-backend
    ```
 2. **Crear entorno virtual**:
    ```bash
-        python -m venv venv
-        source venv/bin/activate  # En Windows: venv\Scripts\activate
+   python -m venv .venv
+   source .venv/bin/activate  # En Windows: .venv\Scripts\activate
    ```
 3. **Instalar dependencias**:
    ```bash
-   pip install -r requirements.txt
+   pip install -r cv_backend/requirements.txt
    ```
 4. **Crear archivo `.env`**:
    ```bash
@@ -51,9 +51,13 @@ Sigue estos pasos para configurar y ejecutar el proyecto en tu entorno local:
    URL_SERVER=http://localhost:8000
    RECAPTCHA_PUBLIC_KEY=tu_clave_publica_recaptcha
    RECAPTCHA_PRIVATE_KEY=tu_clave_privada_recaptcha
+   PUBLIC_PROFILE_USERNAME=tu_usuario_publico
+   CORS_ALLOWED_ORIGINS=http://localhost:5173,https://yampi.eu,https://www.yampi.eu
+   CSRF_TRUSTED_ORIGINS=http://localhost:5173,https://backend.yampi.eu
    ```
 5. **Aplicar migraciones**:
    ```bash
+   cd cv_backend
    python manage.py migrate
    ```
 6. **Ejecutar los comandos de creación de datos de prueba**:
@@ -73,6 +77,22 @@ Sigue estos pasos para configurar y ejecutar el proyecto en tu entorno local:
    python manage.py runserver
    ```
 
+## Verificación local
+
+Antes de abrir un Pull Request, ejecuta desde `cv_backend/`:
+
+```bash
+python manage.py check
+python manage.py test
+```
+
+Si las dependencias nativas no están disponibles en el host, usa Docker Compose desde la raíz del repositorio:
+
+```bash
+docker compose up -d
+docker compose logs -f web
+```
+
 ## Estructura del Proyecto
 
 El proyecto está estructurado de la siguiente manera:
@@ -81,11 +101,10 @@ El proyecto está estructurado de la siguiente manera:
 cv_backend/
 ├── base_user/ # Aplicación para gestionar usuarios
 ├── core/ # Aplicación principal del proyecto con modelos y vistas comunes
-├── comments/ # Aplicación para gestionar comentarios **(en desarrollo)**
-├── education/ # Aplicación para gestionar educación y formación
-├── experience/ # Aplicación para gestionar experiencia laboral
+├── coment/ # Aplicación para gestionar comentarios **(en desarrollo)**
+├── education_and_skills/ # Aplicación para educación, formación y habilidades
+├── experiencia_laboral/ # Aplicación para gestionar experiencia laboral
 ├── projects/ # Aplicación para gestionar proyectos personales
-├── skills/ # Aplicación para gestionar habilidades y competencias
 ├── static/ # Archivos estáticos (CSS, JS, imágenes, etc.)
 ├── redes_sociales/ # Aplicación para gestionar redes sociales **(en desarrollo)**
 ├── services/ # Aplicación para gestionar servicios y productos **(en desarrollo)**
@@ -138,4 +157,7 @@ JAZZMIN_SETTINGS = {
 
 ## Iniciar el servidor de desarrollo
 
+```bash
+cd cv_backend
 python manage.py runserver
+```
