@@ -35,11 +35,6 @@ jobs:
           cache: pip
           cache-dependency-path: cv_backend/requirements.txt
 
-      - name: Install system dependencies
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y libcairo2-dev pkg-config
-
       - name: Install Python dependencies
         run: |
           cd cv_backend
