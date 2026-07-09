@@ -4,13 +4,15 @@ Explicación de los modelos y su funcionamiento en el administrador de Django.
 
 ---
 
-## Tabla de Contenidos
+## Indice
 
-1. [Core](core.md)
-2. [multimedia_manager](multimedia_manager.md)
-3. [base_user](base_user.md)
-4. [redes_sociales](images/redes_sociales.md)
-5. GPT Actions: [gpt-actions.md](gpt-actions.md)
+- [Arquitectura](architecture.md) - vision general del stack, apps y flujo de despliegue.
+- [Contrato de API para el frontend](api-contract.md) - endpoints consumidos por el frontend.
+- [Core](core.md)
+- [multimedia_manager](multimedia_manager.md)
+- [base_user](base_user.md)
+- [redes_sociales](images/redes_sociales.md)
+- GPT Actions: [gpt-actions.md](gpt-actions.md)
 
 ## Modulos principales
 
