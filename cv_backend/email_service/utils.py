@@ -9,7 +9,7 @@ def return_message(user_profile, name, email, message):
         email_config = EmailConfig.objects.get(user_profile=user_profile)
 
         remitente = email_config.email_sender
-        destinatario = user_profile.user.email
+        destinatario = user_profile.correo_electronico or user_profile.user.email
         asunto = f"Mensaje de contacto de {name}"
 
         mensaje = f"""
