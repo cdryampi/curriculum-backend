@@ -1,0 +1,13 @@
+{
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build:emails": "node email_templates/build.mjs",
+    "email:dev": "email dev --dir email_templates --port 3000"
+  },
+  "dependencies": {
+    "react": "^19.2.7",
+    "react-dom": "^19.2.7",
+    "react-email": "^6.6.9"
+  }
+}
