@@ -10,33 +10,28 @@ Este repositorio contiene el backend para un sistema de gestión de currículum 
 
 ## Variables de entorno necesarias
 
-La aplicación requiere las siguientes variables de entorno:
+La lista completa y sus valores por defecto están en `.env.example` en la raíz del repositorio. Cópialo al panel de Dokploy o úsalo como referencia al crear las variables manualmente. La aplicación espera al menos:
 
 ```
-SECRET_KEY=tu_clave_secreta
+SECRET_KEY=
 DEBUG=False
 URL_SERVER=https://backend.yampi.eu
-ALLOWED_HOSTS=backend.yampi.eu,localhost,127.0.0.1
-PUBLIC_PROFILE_USERNAME=tu_usuario_publico
+ALLOWED_HOSTS=backend.yampi.eu
+PUBLIC_PROFILE_USERNAME=
 CORS_ALLOWED_ORIGINS=https://cdryampi.github.io,https://yampi.eu,https://www.yampi.eu
 CORS_ALLOW_ALL_ORIGINS=False
 CSRF_TRUSTED_ORIGINS=https://backend.yampi.eu,https://cdryampi.github.io,https://yampi.eu,https://www.yampi.eu
 CONTACT_THROTTLE_RATE=5/hour
-
-# Configuración de reCAPTCHA
-RECAPTCHA_PUBLIC_KEY=tu_clave_publica_recaptcha
-RECAPTCHA_PRIVATE_KEY=tu_clave_privada_recaptcha
-
-# Configuración de correo electrónico
-EMAIL_HOST=smtp.proveedor.com
+RECAPTCHA_PUBLIC_KEY=
+RECAPTCHA_PRIVATE_KEY=
+EMAIL_HOST=
 EMAIL_PORT=587
-EMAIL_HOST_USER=tu@email.com
-EMAIL_HOST_PASSWORD=tu_contraseña
-DEFAULT_FROM_EMAIL=tu@email.com
-
-# Opcional: directorio personalizado para la base de datos SQLite
-DB_DIR=/app/cv_backend/data
+EMAIL_HOST_USER=
+EMAIL_HOST_PASSWORD=
+DEFAULT_FROM_EMAIL=
 ```
+
+`DB_DIR` (opcional) define el directorio de la base de datos SQLite dentro del contenedor; por defecto se usa `/app/cv_backend/data`. `DATABASE_URL` (opcional) activa PostgreSQL según `settings.py`.
 
 ## Diferencias con PostgreSQL
 

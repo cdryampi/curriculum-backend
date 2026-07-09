@@ -1,59 +1,93 @@
 # Local Development with Docker Compose
 
-Esta guía describe cómo configurar un entorno de desarrollo local utilizando Docker Compose.
+This guide describes how to run the backend locally using Docker Compose. The current `docker-compose.yml` only runs the `web` service and uses SQLite for storage; PostgreSQL is **not** started by the default stack.
 
-## Requisitos previos
+## Prerequisites
 
-- Docker y Docker Compose instalados en tu máquina local
-- Git para clonar el repositorio
+- Docker Engine 20.10+ with the Compose plugin (`docker compose`).
+- Git to clone the repository.
 
-## Configuración local
+## Setup
 
-1. Clona el repositorio:
-   ```
-   git clone <url-del-repositorio>
+1. Clone the repository:
+
+   ```bash
+   git clone https://github.com/cdryampi/curriculum-backend.git
    cd curriculum-backend
    ```
 
-2. Inicia los contenedores con Docker Compose:
-   ```
-   docker-compose up -d
+2. Copy the environment template and edit it:
+
+   ```bash
+   cp .env.example .env
    ```
 
-3. Para ejecutar migraciones:
-   ```
-   docker-compose exec web python cv_backend/manage.py migrate
+3. Build and start the container:
+
+   ```bash
+   docker compose up -d --build
    ```
 
-4. Para crear un superusuario:
-   ```
-   docker-compose exec web python cv_backend/manage.py createsuperuser
+4. Follow the container logs:
+
+   ```bash
+   docker compose logs -f web
    ```
 
-5. Accede a la aplicación en:
-   - Web: http://localhost:8000
+   On the first run, the entrypoint `start.sh` runs the deployment pipeline (`pipeline.sh`), which applies migrations and seeds test data. On subsequent runs it only runs `migrate --noinput` and `collectstatic --noinput`.
+
+5. Access the application:
+
+   - Web/API: http://localhost:8000
    - Admin: http://localhost:8000/admin
 
-## Solución de problemas comunes
+## Common tasks
 
-### Error al conectar con la base de datos
+- Open a shell inside the container:
 
-Si encuentras errores al conectar con PostgreSQL, asegúrate que:
-1. El contenedor de la base de datos está en ejecución: `docker-compose ps`
-2. Las variables de entorno en docker-compose.yml son correctas
-3. Espera unos segundos después de iniciar los contenedores para que PostgreSQL esté completamente iniciado
+  ```bash
+  docker compose exec web bash
+  ```
 
-### Errores de permisos en archivos media o static
+- Run a Django management command:
 
-Si tienes problemas con permisos en los volúmenes:
+  ```bash
+  docker compose exec web python cv_backend/manage.py <command>
+  ```
+
+- Stop the stack:
+
+  ```bash
+  docker compose down
+  ```
+
+- Rebuild the image after dependency changes:
+
+  ```bash
+  docker compose build
+  ```
+
+## Storage and persistence
+
+Three named volumes are mounted by `docker-compose.yml`:
+
+- `app-data`: SQLite database and runtime data under `/app/cv_backend/data`.
+- `media-data`: user uploads under `/app/cv_backend/media`.
+- `static-data`: collected static files under `/app/cv_backend/static`.
+
+If you change ownership or permissions:
+
+```bash
+docker compose exec web chmod -R 755 cv_backend/static/
+docker compose exec web chmod -R 755 cv_backend/media/
 ```
-docker-compose exec web chmod -R 755 cv_backend/static/
-docker-compose exec web chmod -R 755 cv_backend/media/
-```
 
-## Comandos útiles
+## Switching to PostgreSQL
 
-- Ver logs: `docker-compose logs -f`
-- Detener contenedores: `docker-compose down`
-- Reconstruir la imagen: `docker-compose build`
-- Ejecutar un comando Django: `docker-compose exec web python cv_backend/manage.py <comando>`
+The default `docker-compose.yml` does not include a database service. To use PostgreSQL, set `DATABASE_URL` in `.env` (see `.env.example`) and add a `db` service to a personal `docker-compose.override.yml`. Do not commit the override file.
+
+## Troubleshooting
+
+- **App keeps restarting**: inspect `docker compose logs -f web`; most startup failures come from missing required env vars.
+- **Stale data**: SQLite lives in the `app-data` volume. To reset, run `docker compose down -v` (this deletes **all** persisted data).
+- **Permission errors on media/static**: see the `chmod` commands above.
