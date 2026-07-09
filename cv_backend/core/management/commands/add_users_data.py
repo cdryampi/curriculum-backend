@@ -119,13 +119,13 @@ class Command(BaseCommand):
             },
             {
                 'username': 'yampi',
-                'email': 'yampi@example.com',
+                'email': 'contacto@yampi.eu',
                 'password': 'thos',
                 'role': 'admin',
                 'profile':{
                     'nombre': 'Yampi',
                     'apellido': 'Sánchez',
-                    'correo_electronico': 'cdryampi@gmail.com',
+                    'correo_electronico': 'contacto@yampi.eu',
                     'resumen_habilidades': 'Desarrollo de software, Programación web, Programación móvil y soporte IT.',
                     'description': 'Desarrollador de software con experiencia en desarrollo web y administrador de sistemas.',
                     'profesion': 'programador_web',
