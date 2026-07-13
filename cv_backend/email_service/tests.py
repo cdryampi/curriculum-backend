@@ -8,14 +8,15 @@ from email_service.utils import return_message, send_back_email
 
 @override_settings(EMAIL_BACKEND="django.core.mail.backends.locmem.EmailBackend")
 class ContactEmailTests(TestCase):
-    def test_return_message_uses_public_profile_email_as_owner_recipient(self):
+    @override_settings(CONTACT_RECIPIENT_EMAIL="cdryampi@gmail.com")
+    def test_return_message_uses_configured_contact_recipient(self):
         user = get_user_model().objects.create_user(
             username="yampi",
             email="yampi@example.com",
             password="test-password",
         )
         profile = user.profile
-        profile.correo_electronico = "cdryampi@gmail.com"
+        profile.correo_electronico = "otro-destino@example.com"
         profile.save()
         EmailConfig.objects.update_or_create(
             user_profile=profile,

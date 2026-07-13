@@ -1,4 +1,5 @@
 from django.core.mail import send_mail
+from django.conf import settings
 from django.template.loader import render_to_string
 from email_service.models import EmailConfig
 
@@ -12,7 +13,7 @@ def return_message(user_profile, name, email, message):
         email_config = EmailConfig.objects.get(user_profile=user_profile)
 
         remitente = email_config.email_sender
-        destinatario = user_profile.correo_electronico or user_profile.user.email
+        destinatario = settings.CONTACT_RECIPIENT_EMAIL
         asunto = f"Mensaje de contacto de {name}"
 
         mensaje = f"""
