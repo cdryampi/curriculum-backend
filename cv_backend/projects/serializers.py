@@ -1,8 +1,8 @@
 from rest_framework import serializers
 from projects.models import Project
 from multimedia_manager.serializers import MediaFileSerializer, DocumentFileSerializer
-from core.serializers import TagSerializer
-class ProjectSerializer(serializers.ModelSerializer):
+from core.serializers import HideTranslatedFieldsMixin, TagSerializer
+class ProjectSerializer(HideTranslatedFieldsMixin, serializers.ModelSerializer):
     """
         Clase encargada de serializar los datos de un proyecto
     """

@@ -1,11 +1,12 @@
 from django.contrib import admin
+from modeltranslation.admin import TranslationAdmin
 from .models import Education, Skill, Course
 from base_user.models import UserProfile
 from multimedia_manager.models import MediaFile
 from core.admin.base_img_mixin import filter_logo_queryset
 
 @admin.register(Education)
-class EducationAdmin(admin.ModelAdmin):
+class EducationAdmin(TranslationAdmin):
     """
     Clase que define la interfaz de administración de los objetos Education.
     """
@@ -62,7 +63,7 @@ class EducationAdmin(admin.ModelAdmin):
 
 
 @admin.register(Skill)
-class SkillAdmin(admin.ModelAdmin):
+class SkillAdmin(TranslationAdmin):
     """
     Clase que define la interfaz de administración de los objetos Skill.
     """
@@ -144,7 +145,7 @@ class SkillAdmin(admin.ModelAdmin):
         return super().formfield_for_foreignkey(db_field, request, **kwargs)
 
 @admin.register(Course)
-class CourseAdmin(admin.ModelAdmin):
+class CourseAdmin(TranslationAdmin):
 
     list_display = ('title', 'platform', 'completion_year', 'user_profile')
     search_fields = ('title', 'platform')

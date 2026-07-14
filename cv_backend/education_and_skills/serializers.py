@@ -1,10 +1,10 @@
 from rest_framework import serializers
 from .models import Education, Skill, Course
 from multimedia_manager.serializers import MediaFileSerializer
-from core.serializers import TagSerializer
+from core.serializers import HideTranslatedFieldsMixin, TagSerializer
 
 
-class EducationSerializer(serializers.ModelSerializer):
+class EducationSerializer(HideTranslatedFieldsMixin, serializers.ModelSerializer):
     """
         Clase encargada de serializar los datos de una educación
     """
@@ -17,7 +17,7 @@ class EducationSerializer(serializers.ModelSerializer):
         fields = '__all__'
 
 
-class SkillSerializer(serializers.ModelSerializer):
+class SkillSerializer(HideTranslatedFieldsMixin, serializers.ModelSerializer):
     """
         Clase encargada de serializar los datos de una habilidad
     """
@@ -28,7 +28,7 @@ class SkillSerializer(serializers.ModelSerializer):
         model = Skill
         fields = '__all__'
 
-class CourseSerializer(serializers.ModelSerializer):
+class CourseSerializer(HideTranslatedFieldsMixin, serializers.ModelSerializer):
     """
         Clase encargada de serializar los datos de un curso
     """

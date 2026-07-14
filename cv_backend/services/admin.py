@@ -1,10 +1,11 @@
 from django.contrib import admin
+from modeltranslation.admin import TranslationAdmin
 from .models import Service
 from base_user.models import UserProfile
 from multimedia_manager.models import MediaFile
 
 @admin.register(Service)
-class ServiceAdmin(admin.ModelAdmin):
+class ServiceAdmin(TranslationAdmin):
     
     list_display = ('title', 'user_profile', 'active', 'icon')  
     list_filter = ('active', 'user_profile')

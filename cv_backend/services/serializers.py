@@ -1,8 +1,9 @@
 from rest_framework import serializers
+from core.serializers import HideTranslatedFieldsMixin
 from multimedia_manager.serializers import MediaFileSerializer
 from .models import Service
 
-class ServiceSerializer(serializers.ModelSerializer):
+class ServiceSerializer(HideTranslatedFieldsMixin, serializers.ModelSerializer):
     icon = MediaFileSerializer(read_only=True)
     class Meta:
         model = Service
