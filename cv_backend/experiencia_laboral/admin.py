@@ -1,4 +1,5 @@
 from django.contrib import admin
+from modeltranslation.admin import TranslationAdmin
 from .models import ExperienciaLaboral
 from base_user.models import UserProfile
 from core.models import Tag
@@ -8,7 +9,7 @@ from multimedia_manager.models import MediaFile
 
 
 @admin.register(ExperienciaLaboral)
-class ExperienciaLaboralAdmin(admin.ModelAdmin):
+class ExperienciaLaboralAdmin(TranslationAdmin):
     
     list_display = ('empresa', 'posicion', 'fecha_inicio', 'fecha_fin', 'publicado', 'user_profile')
     list_filter = ('empresa', 'fecha_inicio')

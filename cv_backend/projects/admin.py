@@ -1,10 +1,11 @@
 from django.contrib import admin
+from modeltranslation.admin import TranslationAdmin
 from .models import Project
 from base_user.models import UserProfile
 from multimedia_manager.models import MediaFile
 
 @admin.register(Project)
-class ProjectAdmin(admin.ModelAdmin):
+class ProjectAdmin(TranslationAdmin):
 
     list_display = ('title', 'user_profile', 'start_date', 'end_date', 'link', 'image', 'order')
     list_filter = ('start_date', 'end_date', 'user_profile')

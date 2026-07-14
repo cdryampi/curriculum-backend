@@ -1,13 +1,15 @@
 from rest_framework import serializers
+from django.utils.translation import get_language
 from .models import UserProfile, Meta, Keywords
 from multimedia_manager.serializers import MediaFileSerializer, DocumentFileSerializer
 from redes_sociales.serializers import SocialMediaProfileSerializer
 from education_and_skills.serializers import EducationSerializer, SkillSerializer, CourseSerializer
+from core.serializers import HideTranslatedFieldsMixin
 
-class UserProfileSerializer(serializers.ModelSerializer):
+class UserProfileSerializer(HideTranslatedFieldsMixin, serializers.ModelSerializer):
     foto = MediaFileSerializer(read_only=True)
     resume_file = DocumentFileSerializer(read_only=True)
-    profesion = serializers.CharField(source='get_profesion_display')
+    profesion = serializers.SerializerMethodField(read_only=True)
     meta = serializers.SerializerMethodField(read_only=True)
     keywords = serializers.SerializerMethodField(read_only=True)
     socials_media = serializers.SerializerMethodField(read_only=True)
@@ -17,6 +19,27 @@ class UserProfileSerializer(serializers.ModelSerializer):
 
     def nested_context(self):
         return {'request': self.context.get('request')} if self.context.get('request') else {}
+
+    def get_profesion(self, obj):
+        labels = {
+            'programador_web': {
+                'es': 'Programador web',
+                'en': 'Web developer',
+                'qu': 'Web programaq',
+            },
+            'administrador_sistemas': {
+                'es': 'Administrador de sistemas',
+                'en': 'Systems administrator',
+                'qu': 'Sistema kamachiq',
+            },
+            'programador_mobile': {
+                'es': 'Programador Mobile',
+                'en': 'Mobile developer',
+                'qu': 'Mobile programaq',
+            },
+        }
+        language = (get_language() or 'es').split('-')[0]
+        return labels.get(obj.profesion, {}).get(language) or labels.get(obj.profesion, {}).get('es') or obj.profesion
 
     def get_meta(self, obj):
         """
@@ -73,7 +96,7 @@ class UserProfileSerializer(serializers.ModelSerializer):
         model = UserProfile
         fields = '__all__'
 
-class MetaSerializer(serializers.ModelSerializer):
+class MetaSerializer(HideTranslatedFieldsMixin, serializers.ModelSerializer):
     """
         Clase encargada de serializar los metadatos de un perfil de usuario
     """
@@ -84,7 +107,7 @@ class MetaSerializer(serializers.ModelSerializer):
         model = Meta
         fields = '__all__'
 
-class KeywordsSerializer(serializers.ModelSerializer):
+class KeywordsSerializer(HideTranslatedFieldsMixin, serializers.ModelSerializer):
     """
         Clase encargada de serializar las palabras clave de un perfil de usuario
     """

@@ -39,6 +39,7 @@ PUBLIC_PROFILE_USERNAME = config('PUBLIC_PROFILE_USERNAME', default='')
 # Application definition
 
 INSTALLED_APPS = [
+    'modeltranslation',
     'gpt_actions',
     'email_service',
     'corsheaders',
@@ -73,6 +74,7 @@ MIDDLEWARE = [
     'corsheaders.middleware.CorsMiddleware',
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
+    'django.middleware.locale.LocaleMiddleware',
     'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
@@ -200,7 +202,15 @@ AUTH_PASSWORD_VALIDATORS = [
 # Internationalization
 # https://docs.djangoproject.com/en/5.0/topics/i18n/
 
-LANGUAGE_CODE = 'es-es'  # Para español de España, usa 'es' para español genérico
+LANGUAGE_CODE = 'es'
+LANGUAGES = [
+    ('es', 'Español'),
+    ('en', 'English'),
+    ('qu', 'Runasimi'),
+]
+MODELTRANSLATION_DEFAULT_LANGUAGE = 'es'
+MODELTRANSLATION_FALLBACK_LANGUAGES = ('es', 'en', 'qu')
+MODELTRANSLATION_CUSTOM_FIELDS = ('CKEditor5Field',)
 TIME_ZONE = 'Europe/Madrid'  # Ajusta a tu zona horaria local
 
 USE_I18N = True

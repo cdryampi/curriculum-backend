@@ -1,5 +1,6 @@
 from django.contrib import admin
 from django.contrib.auth.admin import UserAdmin
+from modeltranslation.admin import TranslationAdmin
 from .models import UserProfile, Keywords, Meta, CustomUser
 from django.contrib.auth.models import Group
 from core.admin.base_img_mixin import filter_logo_queryset
@@ -99,7 +100,7 @@ class CustomUserAdmin(UserAdmin):
 admin.site.register(CustomUser, CustomUserAdmin)
 
 
-class UserProfileAdmin(admin.ModelAdmin):
+class UserProfileAdmin(TranslationAdmin):
     """
     Admin personalizado para el modelo UserProfile.
     """
@@ -215,7 +216,7 @@ class UserProfileAdmin(admin.ModelAdmin):
     
 admin.site.register(UserProfile, UserProfileAdmin)
 
-class KeywordsAdmin(admin.ModelAdmin):
+class KeywordsAdmin(TranslationAdmin):
     list_display = ('keyword', 'user_profile')
 
     def get_queryset(self, request):
@@ -230,7 +231,7 @@ class KeywordsAdmin(admin.ModelAdmin):
 
 admin.site.register(Keywords, KeywordsAdmin)
 
-class MetaAdmin(admin.ModelAdmin):
+class MetaAdmin(TranslationAdmin):
     list_display = ('meta_title', 'user_profile')
 
     def save_model(self, request, obj, form, change):
