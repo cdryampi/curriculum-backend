@@ -9,7 +9,16 @@ def get_public_profile():
     # completo (foto, resume, meta, education, skills, courses, keywords, socials).
     queryset = (
         UserProfile.objects.select_related("user", "foto", "resume_file")
-        .prefetch_related("meta", "education", "skills", "courses", "keywords", "social_media_profiles")
+        .prefetch_related(
+            "meta",
+            "education",
+            "education__tags",
+            "skills",
+            "skills__logo",
+            "courses",
+            "keywords",
+            "social_media_profiles",
+        )
         .order_by("id")
     )
     if username:

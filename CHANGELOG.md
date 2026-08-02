@@ -1,5 +1,18 @@
 # 🚀 Changelog
 
+## 0.2.1 — Suite de tests reforzada (Agosto 2026)
+
+- **Tests de seguridad**: guard de `SECRET_KEY` en producción (subprocess), cadena
+  de middleware, clickjacking, nosniff, referrer, cookies, límites de subida,
+  scopes de throttle y autenticación Bearer.
+- **Tests de validación de uploads**: tipos y tamaños de imagen (≤5 MB) y PDF (≤10 MB).
+- **Tests de throttling**: contacto y gpt-actions devuelven 429 tras superar el límite.
+- **Tests de CORS**: preflight permite solo origenes de la whitelist.
+- **No-leak**: el endpoint de contacto no expone detalles internos de error al cliente.
+- **Guard N+1**: bound de queries en `/base/userprofile/private/`; `get_public_profile`
+  añade `prefetch_related` para `education__tags` y `skills__logo`.
+- Total: **52 tests** (antes 24).
+
 ## 0.2.0 — Pack Optimización · Seguridad · Rendimiento (Agosto 2026)
 
 ### Seguridad

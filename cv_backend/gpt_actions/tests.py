@@ -335,3 +335,31 @@ class GPTActionsTestCase(APITestCase):
         self.assertEqual(response.status_code, status.HTTP_200_OK)
         self.assertIn('text/yaml', response['Content-Type'])
         self.assertIn(b'Private CV Management API', response.content)
+
+    def test_gpt_actions_endpoints_are_rate_limited(self):
+        """
+        Verify that authenticated CRUD endpoints respect the gpt-actions throttle scope.
+        """
+        from django.core.cache import cache
+        from rest_framework.throttling import ScopedRateThrottle
+        from unittest import mock
+
+        cache.clear()
+        url = reverse('gpt-profile')
+        with mock.patch.object(ScopedRateThrottle, 'THROTTLE_RATES', {'gpt-actions': '2/minute'}):
+            for _ in range(2):
+                response = self.client.get(url)
+                self.assertEqual(response.status_code, status.HTTP_200_OK)
+            response = self.client.get(url)
+            self.assertEqual(response.status_code, status.HTTP_429_TOO_MANY_REQUESTS)
+
+    def test_gpt_actions_reject_non_bearer_token(self):
+        """
+        Verify that the 'Token' keyword is rejected; only 'Bearer' is accepted.
+        """
+        from rest_framework.authtoken.models import Token as DRFToken
+        drf_token, _ = DRFToken.objects.get_or_create(user=self.user1)
+        self.client.credentials(HTTP_AUTHORIZATION=f'Token {drf_token.key}')
+        url = reverse('gpt-profile')
+        response = self.client.get(url)
+        self.assertEqual(response.status_code, status.HTTP_401_UNAUTHORIZED)
