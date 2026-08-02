@@ -37,7 +37,7 @@ if not DEBUG and SECRET_KEY == 'django-insecure-dev-only':
     )
 
 URL_SERVER = config('URL_SERVER', default='http://localhost:8000')
-ALLOWED_HOSTS = config('ALLOWED_HOSTS', default='localhost').split(',')
+ALLOWED_HOSTS = config('ALLOWED_HOSTS', default='localhost,127.0.0.1,backend.yampi.eu').split(',')
 PUBLIC_PROFILE_USERNAME = config('PUBLIC_PROFILE_USERNAME', default='')
 
 
@@ -264,7 +264,7 @@ CSRF_TRUSTED_ORIGINS = config(
 
 CORS_ALLOWED_ORIGINS = config(
     'CORS_ALLOWED_ORIGINS',
-    default='https://cdryampi.github.io,https://yampi.eu,https://www.yampi.eu'
+    default='https://yampi.eu,https://www.yampi.eu,https://cdryampi.github.io'
 ).split(',')
 CORS_ALLOW_ALL_ORIGINS = config('CORS_ALLOW_ALL_ORIGINS', default=DEBUG, cast=bool)
 
