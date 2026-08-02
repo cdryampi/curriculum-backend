@@ -5,7 +5,13 @@ from base_user.models import UserProfile
 
 def get_public_profile():
     username = getattr(settings, "PUBLIC_PROFILE_USERNAME", "").strip()
-    queryset = UserProfile.objects.select_related("user").order_by("id")
+    # select_related + prefetch_related evitan N+1 al serializar el perfil
+    # completo (foto, resume, meta, education, skills, courses, keywords, socials).
+    queryset = (
+        UserProfile.objects.select_related("user", "foto", "resume_file")
+        .prefetch_related("meta", "education", "skills", "courses", "keywords", "social_media_profiles")
+        .order_by("id")
+    )
     if username:
         return queryset.filter(user__username=username).first()
     return queryset.first()

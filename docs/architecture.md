@@ -7,7 +7,7 @@ This document describes the high-level architecture of `curriculum-backend`. It 
 - **Language / runtime:** Python 3.10+
 - **Framework:** Django 5.0 + Django REST Framework
 - **Database:** SQLite by default (file at `cv_backend/data/db.sqlite3`); PostgreSQL is supported when `DATABASE_URL` is provided.
-- **API docs:** `drf_yasg` (Swagger UI at `/swagger/`, ReDoc at `/redoc/`, raw schema at `/swagger.json` and `/swagger.yaml`). `drf_spectacular` is installed but not used for the main schema.
+- **API docs:** `drf_yasg` (Swagger UI at `/swagger/`, ReDoc at `/redoc/`, raw schema at `/swagger.json` and `/swagger.yaml`).
 - **Auth:** DRF token authentication and Django session authentication. Public endpoints use `AllowAny` explicitly.
 - **Admin:** `jazzmin` for a themed Django admin.
 - **Deployment:** Gunicorn behind Dokploy, with persistent volumes for SQLite, media and static files (see `DOKPLOY.md`).

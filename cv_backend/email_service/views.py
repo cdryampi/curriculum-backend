@@ -1,3 +1,5 @@
+import logging
+
 from rest_framework import generics, status
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
@@ -5,6 +7,8 @@ from rest_framework.throttling import ScopedRateThrottle
 from .utils import return_message, send_back_email
 from .serializers import SendEmailSerializer
 from core.public_profile import get_public_profile
+
+logger = logging.getLogger(__name__)
 
 class SendEmailView(generics.CreateAPIView):
     """
@@ -31,5 +35,10 @@ class SendEmailView(generics.CreateAPIView):
             return_message(user_profile, name, email, message)
             send_back_email(user_profile, name, email, message)
             return Response({"mensaje": "Correo enviado con éxito"}, status=status.HTTP_200_OK)
-        except Exception as e:
-            return Response({"error": str(e)}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+        except Exception:
+            # No exponer detalles internos al cliente; loguear para diagnóstico.
+            logger.exception("Error enviando correo desde el formulario de contacto")
+            return Response(
+                {"error": "No se pudo enviar el correo. Inténtalo de nuevo más tarde."},
+                status=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            )

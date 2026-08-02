@@ -1,4 +1,45 @@
-# 🚀 Changelog - Versión 0.1.5
+# 🚀 Changelog
+
+## 0.2.0 — Pack Optimización · Seguridad · Rendimiento (Agosto 2026)
+
+### Seguridad
+- `SECRET_KEY` obligatorio en producción: el proyecto lanza `ImproperlyConfigured`
+  si falta con `DEBUG=False` (se elimina el fallback inseguro).
+- Headers de seguridad en producción: `SECURE_SSL_REDIRECT`, HSTS (1 año,
+  subdominios, preload), `SESSION_COOKIE_SECURE`, `CSRF_COOKIE_SECURE`,
+  `SESSION_COOKIE_SAMESITE='Lax'`, `X-Frame-Options: DENY`,
+  `SECURE_CONTENT_TYPE_NOSNIFF`, `SECURE_REFERRER_POLICY`,
+  `SECURE_CROSS_ORIGIN_OPENER_POLICY`.
+- Límites de subida: `DATA_UPLOAD_MAX_MEMORY_SIZE` / `FILE_UPLOAD_MAX_MEMORY_SIZE`
+  (2.5 MB).
+- Uploads: `MediaFile` valida tamaño (≤ 5 MB) y `DocumentFile` valida extensión
+  PDF + tamaño (≤ 10 MB).
+- Contacto: no se exponen detalles internos de error al cliente; se loguean.
+- Throttle `gpt-actions` (120/hour) en las vistas CRUD de GPT Actions.
+
+### Rendimiento
+- `django.middleware.gzip.GZipMiddleware` activo.
+- `CONN_MAX_AGE=60` (reutilización de conexiones PostgreSQL).
+- `get_public_profile()` con `select_related`/`prefetch_related` para eliminar N+1
+  en el perfil público.
+- Gunicorn: 2 workers × 4 threads, timeout 120s, access log (configurable vía env).
+- Bloque `LOGGING` en settings (console + `django.request`).
+
+### Dependencias
+- `requirements.txt` reducido a dependencias de primer nivel (pip resuelve el
+  resto). Eliminados leftovers de celery (`amqp`, `billiard`, `kombu`, `vine`,
+  `django-celery-results`, `click-*`), `matplotlib`, `numpy`, `reportlab`,
+  `CairoSVG`, `svglib`, `lxml`, `ipython`, `prompt-toolkit`, `Pygments`,
+  `requests` (no usado directamente) y `drf_spectacular` (duplicado no usado de
+  `drf_yasg`).
+- CI (`django.yml`): desactiva `SECURE_SSL_REDIRECT` y cookies Secure para que los
+  tests HTTP pasen.
+
+### Documentación
+- Añadido `SECURITY.md` y `.env.example`.
+- `AGENTS.md` raíz y backend actualizados.
+
+## Versión 0.1.5
 
 ## ✅ Cambios en esta versión:
 

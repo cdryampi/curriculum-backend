@@ -2,7 +2,7 @@ from django.db import models
 from imagekit.models import ImageSpecField
 from imagekit.processors import ResizeToFill
 from django.utils import timezone
-from .utils import validate_image_file
+from .utils import validate_image_file, validate_document_file
 from core.models import BaseModel
 
 class MediaFile(BaseModel):
@@ -71,6 +71,7 @@ class DocumentFile(BaseModel):
     )
     file = models.FileField(
         upload_to='documents/',
+        validators=[validate_document_file],
         verbose_name="Archivo",
         help_text="Suba un archivo PDF."
     )

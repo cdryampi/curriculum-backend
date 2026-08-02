@@ -23,6 +23,11 @@ jobs:
       ALLOWED_HOSTS: "*"
       URL_SERVER: http://localhost:8000
       CORS_ALLOW_ALL_ORIGINS: "True"
+      # Los tests corren sobre HTTP; el redirect a HTTPS y cookies Secure
+      # se aplican en producción tras el proxy (Traefik).
+      SECURE_SSL_REDIRECT: "False"
+      SESSION_COOKIE_SECURE: "False"
+      CSRF_COOKIE_SECURE: "False"
 
     steps:
       - name: Checkout repository

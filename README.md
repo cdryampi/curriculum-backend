@@ -43,7 +43,13 @@ Sigue estos pasos para configurar y ejecutar el proyecto en tu entorno local:
    ```bash
    pip install -r cv_backend/requirements.txt
    ```
-4. **Crear archivo `.env`**:
+4. **Crear archivo `.env`** (copia de `.env.example` y rellena los valores):
+   ```bash
+   cp .env.example .env
+   ```
+   En **producción** (`DEBUG=False`) la variable `SECRET_KEY` es obligatoria: el
+   proyecto no arranca sin ella. Variables principales:
+
    ```bash
    SECRET_KEY=tu_clave_secreta_aqui
    DEBUG=True
@@ -54,6 +60,8 @@ Sigue estos pasos para configurar y ejecutar el proyecto en tu entorno local:
    PUBLIC_PROFILE_USERNAME=tu_usuario_publico
    CORS_ALLOWED_ORIGINS=http://localhost:5173,https://yampi.eu,https://www.yampi.eu
    CSRF_TRUSTED_ORIGINS=http://localhost:5173,https://backend.yampi.eu
+   # PostgreSQL (opcional; sin DATABASE_URL se usa SQLite)
+   DATABASE_URL=
    ```
 5. **Aplicar migraciones**:
    ```bash

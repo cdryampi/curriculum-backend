@@ -26,4 +26,16 @@ echo "==== Cambiando al directorio de la aplicación Django ===="
 cd /app/cv_backend
 
 echo "==== Iniciando Gunicorn ===="
-exec gunicorn cv_backend.wsgi:application --bind 0.0.0.0:$PORT --log-file - --log-level info
+# Tuning para 1 vCPU / 1Gi RAM: 2 workers x 4 threads, timeout amplio
+# para operaciones de generación de PDF/imágenes.
+export WEB_CONCURRENCY=${WEB_CONCURRENCY:-2}
+export GUNICORN_THREADS=${GUNICORN_THREADS:-4}
+export GUNICORN_TIMEOUT=${GUNICORN_TIMEOUT:-120}
+exec gunicorn cv_backend.wsgi:application \
+    --bind 0.0.0.0:$PORT \
+    --workers "$WEB_CONCURRENCY" \
+    --threads "$GUNICORN_THREADS" \
+    --timeout "$GUNICORN_TIMEOUT" \
+    --access-logfile - \
+    --log-file - \
+    --log-level info

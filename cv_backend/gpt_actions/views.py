@@ -5,6 +5,7 @@ from rest_framework import viewsets, generics, status
 from rest_framework.views import APIView
 from rest_framework.permissions import IsAuthenticated, AllowAny
 from rest_framework.response import Response
+from rest_framework.throttling import ScopedRateThrottle
 
 from base_user.models import UserProfile
 from experiencia_laboral.models import ExperienciaLaboral
@@ -23,10 +24,13 @@ from .serializers import (
 
 class GPTAuthMixin:
     """
-    Ensures endpoints are strictly protected by Bearer token authentication.
+    Ensures endpoints are strictly protected by Bearer token authentication
+    and rate-limited to prevent abuse of the CRUD endpoints.
     """
     authentication_classes = [BearerTokenAuthentication]
     permission_classes = [IsAuthenticated]
+    throttle_classes = [ScopedRateThrottle]
+    throttle_scope = "gpt-actions"
 
 class GPTOwnedProfileMixin(GPTAuthMixin):
     """
